@@ -1,0 +1,12 @@
+asgard_ai:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: aws-0-ap-south-1.pooler.supabase.com
+      port: 6543
+      user: postgres.dohcsrihuhkpdqbnexmx
+      pass: "{{ env_var('SUPABASE_DB_PASSWORD') }}"
+      dbname: postgres
+      schema: public
+      threads: 1

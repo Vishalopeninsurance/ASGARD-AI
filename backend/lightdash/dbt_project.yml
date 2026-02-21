@@ -1,0 +1,7 @@
+name: 'asgard_ai'
+version: '1.0.0'
+config-version: 2
+
+profile: 'asgard_ai'
+
+model-paths: ["models"]

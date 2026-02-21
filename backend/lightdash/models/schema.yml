@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: versions
+    description: "All versioned outputs from ASGARD AI forge/improve runs"
+    columns:
+      - name: id
+        description: "Primary key"
+      - name: project_id
+        description: "Project identifier"
+      - name: version
+        description: "Version number"
+        meta:
+          dimension:
+            type: number
+      - name: yc_ready_score
+        description: "YC readiness score (0-100)"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_score:
+              type: average
+            max_score:
+              type: max
+            min_score:
+              type: min
+      - name: created_at
+        description: "Timestamp of version creation"
+        meta:
+          dimension:
+            type: timestamp
+      - name: score_problem_clarity
+        description: "Problem clarity sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: score_differentiation
+        description: "Differentiation sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: score_market_focus
+        description: "Market focus sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: score_execution_plan
+        description: "Execution plan sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: score_founder_fit
+        description: "Founder fit sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: score_production_readiness
+        description: "Production readiness sub-score"
+        meta:
+          dimension:
+            type: number
+      - name: one_liner
+        description: "One-liner description of the startup idea"
+
+  - name: tool_events
+    description: "Agent execution events from forge/improve runs"
+    columns:
+      - name: id
+        description: "Primary key"
+      - name: project_id
+        description: "Project identifier"
+      - name: version
+        description: "Version number"
+        meta:
+          dimension:
+            type: number
+      - name: tool_name
+        description: "Name of the agent (thor, freya, tyr, loki, mimir, forseti)"
+      - name: event_type
+        description: "success or error"
+      - name: duration_ms
+        description: "Agent execution time in milliseconds"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            avg_duration:
+              type: average
+            max_duration:
+              type: max
+      - name: created_at
+        description: "Timestamp"
+        meta:
+          dimension:
+            type: timestamp
+
+  - name: projects
+    description: "Registered startup projects"
+    columns:
+      - name: id
+        description: "Project ID"
+      - name: idea
+        description: "Original startup idea text"
+      - name: target_customer
+        description: "Target customer segment"
+      - name: stage
+        description: "Project stage"
+      - name: created_at
+        description: "Project creation timestamp"
+        meta:
+          dimension:
+            type: timestamp

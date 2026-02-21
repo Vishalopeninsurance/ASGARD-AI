@@ -1,0 +1,48 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.obsidian/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Python
+*.egg-info/
+dist/
+build/
+
+# Audio files (generated)
+backend/audio/*.mp3
+backend/audio/*.ogg
+backend/audio/*.wav
+
+# Logs
+*.log
+
+# Lightdash local
+backend/lightdash/target/
+backend/lightdash/dbt_packages/
+backend/lightdash/logs/
